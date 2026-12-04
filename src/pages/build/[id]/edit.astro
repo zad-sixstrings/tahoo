@@ -1,0 +1,25 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import GodHero from '../../../components/GodHero.astro';
+import Builder from '../../../components/Builder.svelte';
+import { godBySlug, itemsForGod, meta, ROLES } from '../../../lib/game';
+import { getBuild, listBuilds, ValidationError } from '../../../lib/builds';
+
+let build = null;
+try {
+  build = await getBuild(Astro.params.id!);
+} catch (e) {
+  if (!(e instanceof ValidationError)) throw e;
+}
+const god = build ? godBySlug.get(build.god) : undefined;
+if (!build || !god) return Astro.rewrite('/404');
+
+const authors = [...new Set((await listBuilds()).map((b) => b.author).filter(Boolean))];
+---
+
+<Layout title={`Edit ${build.name}`}>
+  <GodHero god={god} compact eyebrow="Editing build" />
+  <div class="wrap">
+    <Builder client:load god={god} items={itemsForGod(god.slug)} build={build} authors={authors} roles={ROLES} roleIcons={meta.emblems.roles} />
+  </div>
+</Layout>

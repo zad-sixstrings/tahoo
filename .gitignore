@@ -1,0 +1,17 @@
+# dependencies & build output
+node_modules/
+dist/
+.astro/
+
+# saved builds (live on the Pi, back them up separately)
+data/
+
+# game data & art, fetched from the SMITE 2 wiki with `npm run sync`
+# (the artwork is © Hi-Rez Studios, so it is not redistributed here)
+src/data/*.json
+public/wiki/
+
+# local tooling & secrets
+.claude/
+.env
+*.log

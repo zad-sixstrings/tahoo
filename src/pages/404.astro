@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+Astro.response.status = 404;
+---
+
+<Layout title="Ganked by a 404">
+  <section class="wrap lost">
+    <p class="eyebrow">404</p>
+    <h1 class="display gold-text">Ganked by a 404</h1>
+    <p>That god or build isn't here. Probably got yeeted. Definitely the jungler's fault.</p>
+    <a class="btn btn-primary" href="/">Recall to base</a>
+  </section>
+</Layout>
+
+<style>
+  .lost { padding: 120px 0; text-align: center; display: grid; justify-items: center; gap: 6px; }
+  h1 { margin: 0; font-size: clamp(2.4rem, 6vw, 4rem); }
+  p:not(.eyebrow) { color: var(--muted); margin: 0 0 20px; }
+</style>

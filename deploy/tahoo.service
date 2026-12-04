@@ -1,0 +1,21 @@
+[Unit]
+Description=Tahoo - Smite 2 builds (just build Tahuti)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Change "zad" and the paths below if your user or folder is different.
+User=zad
+WorkingDirectory=/home/zad/apps/tahoo
+Environment=NODE_ENV=production
+Environment=HOST=0.0.0.0
+Environment=PORT=4321
+# Builds live outside the app folder so updates never touch them.
+Environment=BUILDS_DIR=/home/zad/apps/tahoo-data/builds
+ExecStart=/usr/bin/node /home/zad/apps/tahoo/dist/server/entry.mjs
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,60 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import GodHero from '../../../components/GodHero.astro';
+import BuildList from '../../../components/BuildList.svelte';
+import { aspectItem, godBySlug, itemBySlug, meta, type Item } from '../../../lib/game';
+import { listBuilds } from '../../../lib/builds';
+
+const god = godBySlug.get(Astro.params.slug!);
+if (!god) return Astro.rewrite('/404');
+
+const builds = await listBuilds({ god: god.slug });
+const saved = Astro.url.searchParams.get('saved') ?? '';
+
+// Only ship the items these builds actually use.
+const used: Record<string, Item> = {};
+for (const b of builds) {
+  for (const s of [b.starter, ...b.items, b.relic, b.curio]) {
+    const it = s ? itemBySlug.get(s) : undefined;
+    if (it) used[it.slug] = it;
+  }
+}
+---
+
+<Layout title={god.name}>
+  <GodHero god={god}>
+    <a class="btn btn-primary big" href={`/god/${god.slug}/new`}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>
+      New build
+    </a>
+  </GodHero>
+
+  <section class="wrap" id="builds">
+    <div class="head">
+      <h2 class="display">Builds <span>{builds.length}</span></h2>
+    </div>
+    <BuildList
+      client:load
+      builds={builds}
+      items={used}
+      highlight={saved}
+      roleIcons={meta.emblems.roles}
+      aspects={god.aspect ? { [god.slug]: aspectItem(god)! } : {}}
+      emptyTitle={`${god.name} has zero builds`}
+      emptyText="Currently walking around with no items like a level 1 minion. Somebody fix this."
+      emptyHref={`/god/${god.slug}/new`}
+    />
+  </section>
+</Layout>
+
+<style>
+  #builds { scroll-margin-top: 84px; }
+  .big { padding: 0.95em 1.7em; font-size: 1.05rem; }
+  .head { display: flex; align-items: center; justify-content: space-between; margin: 10px 0 18px; }
+  h2 { margin: 0; font-size: 1.5rem; display: flex; align-items: center; gap: 10px; }
+  h2 span {
+    font-family: var(--font-body); font-size: 0.85rem; font-weight: 700;
+    color: var(--gold-hi); background: rgba(232, 194, 106, 0.12);
+    border: 1px solid var(--line-strong); border-radius: 999px; padding: 1px 10px;
+  }
+</style>

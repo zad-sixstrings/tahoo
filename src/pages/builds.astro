@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BuildList from '../components/BuildList.svelte';
+import { aspectItem, godBySlug, itemBySlug, meta, type Item } from '../lib/game';
+import { listBuilds } from '../lib/builds';
+
+const builds = await listBuilds();
+const used: Record<string, Item> = {};
+const gods: Record<string, { slug: string; name: string; icon: string | null }> = {};
+const aspects: Record<string, Item> = {};
+for (const b of builds) {
+  const g = godBySlug.get(b.god);
+  if (g) gods[g.slug] = { slug: g.slug, name: g.name, icon: g.icon };
+  const a = g && b.aspect ? aspectItem(g) : null;
+  if (a) aspects[g!.slug] = a;
+  for (const s of [b.starter, ...b.items, b.relic, b.curio]) {
+    const it = s ? itemBySlug.get(s) : undefined;
+    if (it) used[it.slug] = it;
+  }
+}
+---
+
+<Layout title="All builds">
+  <section class="wrap top">
+    <p class="eyebrow">The Tahoo hoard</p>
+    <h1 class="display"><span class="gold-text">Every build</span>, every god, zero regrets</h1>
+    <p class="lede">{builds.length} {builds.length === 1 ? 'build' : 'builds'} saved across {Object.keys(gods).length} {Object.keys(gods).length === 1 ? 'god' : 'gods'}. Freshest first.</p>
+  </section>
+  <section class="wrap">
+    <BuildList
+      client:load
+      builds={builds}
+      items={used}
+      gods={gods}
+      showGod
+      roleIcons={meta.emblems.roles}
+      aspects={aspects}
+      emptyTitle="The hoard is empty"
+      emptyText="Nobody has cooked anything yet. Pick a god on the home page and get building."
+      emptyHref="/#gods"
+    />
+  </section>
+</Layout>
+
+<style>
+  .top { padding: 56px 0 28px; }
+  h1 { margin: 8px 0 10px; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.05; }
+  .lede { margin: 0; color: var(--muted); }
+</style>

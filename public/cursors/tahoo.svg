@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff2c4"/>
+      <stop offset="0.45" stop-color="#e8c26a"/>
+      <stop offset="1" stop-color="#9a6a22"/>
+    </linearGradient>
+    <radialGradient id="gem" cx="0.35" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#e6f6ff"/>
+      <stop offset="0.4" stop-color="#5fb8ff"/>
+      <stop offset="1" stop-color="#2a4fb8"/>
+    </radialGradient>
+  </defs>
+  <!-- arrow body -->
+  <path d="M3 3 L3 25 L8.6 19.6 L12.8 28.4 L17 26.5 L12.9 17.8 L20.6 17.8 Z"
+        fill="url(#g)" stroke="#120d05" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- bevel highlight -->
+  <path d="M4.6 6.6 L4.6 20.8 L8.4 17.2 L16.4 17.2" fill="none" stroke="#fff6d8" stroke-opacity="0.7" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- gem -->
+  <circle cx="7.6" cy="13.6" r="2.3" fill="url(#gem)" stroke="#120d05" stroke-width="0.9"/>
+</svg>
